@@ -146,7 +146,7 @@
 
 ## Lab 11 — 캡스톤
 
-완료 기준은 [가이드의 Lab 11](https://junwoojeong100.github.io/github-copilot-hands-on/#lab-11)의 표를 따릅니다. 추가로 **도구를 3개 이상** 썼는지, 확인하지 않은 사실이 통과하지 않았는지를 확인하세요.
+완료 기준은 [가이드의 Lab 11](https://junwoojeong100.github.io/github-copilot-hands-on/workshop/#lab-11)의 표를 따릅니다. 추가로 **도구를 3개 이상** 썼는지, 확인하지 않은 사실이 통과하지 않았는지를 확인하세요.
 
 ## 개발자 변형 · 보너스 — 확인할 숫자
 

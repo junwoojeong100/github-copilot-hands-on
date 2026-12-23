@@ -1,8 +1,8 @@
 // 문서 무결성 점검:
 //  1) 내부 앵커(#...)와 상대 경로 링크·이미지가 실제로 존재하는지 확인합니다.
-//  2) 가이드(docs/index.html)가 "파일 하나로 동작"하는지(외부 리소스 없음, id·앵커 정상), 그리고
+//  2) 워크숍 가이드(docs/workshop/index.html)가 "파일 하나로 동작"하는지(외부 리소스 없음, id·앵커 정상), 그리고
 //     가이드에 담긴 연습·정답·진행자 파일이 원본과 같은지(동기화 누락 방지) 확인합니다.
-//     체험판(docs/mars/index.html)은 "파일 하나로 동작"만 확인합니다.
+//     1~2시간 체험 가이드(docs/index.html)는 "파일 하나로 동작"만 확인합니다.
 // CI(.github/workflows/docs-check.yml)와 로컬에서 같은 명령으로 실행합니다.
 //   npm install github-slugger --no-save && node scripts/check-docs.mjs
 import GithubSlugger from 'github-slugger';
@@ -53,10 +53,10 @@ for (const file of FILES) {
   if (!ok) failed = true;
 }
 
-// ---- 가이드(docs/index.html) 점검 ----
+// ---- 워크숍 가이드(docs/workshop/index.html) 점검 ----
 const SOURCE_REPO = 'junwoojeong100/github-copilot-hands-on';
-const GUIDE = 'docs/index.html';
-const STANDALONE_GUIDES = ['docs/mars/index.html'];
+const GUIDE = 'docs/workshop/index.html';
+const STANDALONE_GUIDES = ['docs/index.html'];
 const unescapeHtml = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const skeleton = (s) => s.replace(/[^0-9A-Za-z가-힣]/g, '');
 const bodyOf = (html) => html.slice(html.indexOf('<body'), html.lastIndexOf('<script>'));

@@ -12,8 +12,8 @@
 - [ ] 설치 숙제를 보냈다: **Git** + **GitHub Copilot 앱** + "워크숍 전에 한 번 로그인해 보기" + **Git 사용자 정보 설정**(`user.name` · `user.email`)
 - [ ] 이 저장소를 GitHub에 올리고 **Settings → General → Template repository**를 켰다 (참가자가 **Use this template**으로 *내 레포*를 만들 수 있게)
 - [ ] 참가자에게 **Fork를 쓰지 말라**고 안내했다 — 공개 원본의 포크는 공개 레포가 되어 Lab 11의 업무 결과물이 노출될 수 있다. 템플릿 복사본은 **Private**으로 만든다.
-- [ ] README와 가이드(`docs/index.html`)의 레포 URL(`junwoojeong100/github-copilot-hands-on`)이 실제 저장소 주소와 같은지 확인했다 — 다르면 두 파일의 `launch?open=` 링크, 출처 링크, 웹 주소(GitHub Pages)를 바꾼다
-- [ ] 참가자에게 **가이드를 어떻게 전달할지** 정했다 — GitHub Pages(**Settings → Pages → Deploy from a branch → `main` / `/docs`**)로 링크를 주거나, `docs/index.html` 파일 하나를 그대로 전달한다 (인터넷 없이도 열린다). 진행자용 자료는 주소 끝에 `?facilitator=1`을 붙이면 보인다.
+- [ ] README와 워크숍 가이드(`docs/workshop/index.html`)의 레포 URL(`junwoojeong100/github-copilot-hands-on`)이 실제 저장소 주소와 같은지 확인했다 — 다르면 두 파일의 `launch?open=` 링크, 출처 링크, 웹 주소(GitHub Pages)를 바꾼다
+- [ ] 참가자에게 **가이드를 어떻게 전달할지** 정했다 — GitHub Pages(**Settings → Pages → Deploy from a branch → `main` / `/docs`**)로 링크를 주거나, `docs/workshop/index.html` 파일 하나를 그대로 전달한다 (인터넷 없이도 열린다). 진행자용 자료는 주소 끝에 `?facilitator=1`을 붙이면 보인다.
 - [ ] (개발자 트랙) **Node.js 20 이상** 설치를 안내했다 — Lab 1·4·8의 개발자 변형과 Lab 10-B에서 필요
 
 ## D-7 — 선택 기능 준비 (보너스를 다룰 때만)
