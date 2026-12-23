@@ -22,3 +22,17 @@ Lab 1~4는 [ghcp-for-non-developers](https://github.com/junwoojeong100/ghcp-for-
 ## 개발자 샘플 정답
 
 Lab 10-B(`practice/dev/orders-report`)의 정답 예시는 진행자용으로 [`facilitator/solutions/report.fixed.mjs`](../facilitator/solutions/report.fixed.mjs)에 있습니다. 실습 전에는 보지 마세요.
+
+## 보너스 B10 — 멀티 에이전트 패턴 예제
+
+[github-copilot-cli-labs](https://github.com/junwoojeong100/github-copilot-cli-labs)의 `.github/agents/`에서 가져온 예제입니다. 직접 만들어 볼 정답이 아니라 **복사해서 쓰는 예제**이니, Lab 6을 마친 뒤 보너스 B10에서 복사하세요.
+
+| 이 파일 | Lab | 복사할 위치 | 무엇을 보여주나 |
+| --- | --- | --- | --- |
+| `multi-agent/orchestrator.agent.md` | B10 | `.github/agents/orchestrator.agent.md` | 요청을 읽고 알맞은 협업 패턴을 골라 위임하는 라우터 |
+| `multi-agent/planner_executor.agent.md` | B10 | `.github/agents/planner_executor.agent.md` | 계획 → 실행 → 검증 순환 (Planner · Executor · Validator · Scribe) |
+| `multi-agent/debate_critic.agent.md` | B10 | `.github/agents/debate_critic.agent.md` | 제안 · 반대 · 비평 · 종합의 토론 (최대 3라운드) |
+| `multi-agent/generator_evaluator.agent.md` | B10 | `.github/agents/generator_evaluator.agent.md` | 생성 → 평가 → 개선 반복 (최대 3 사이클) |
+| `multi-agent/code_generation.agent.md` | B10 | `.github/agents/code_generation.agent.md` | 설계 → 구현 → 리뷰 (최대 3 사이클) |
+
+각 파일의 마지막 줄은 루트 `AGENTS.md`의 규칙을 따르라고 안내합니다. Lab 10에서 만드는 `AGENTS.md`가 그 파일입니다.
