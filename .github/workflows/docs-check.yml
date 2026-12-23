@@ -5,14 +5,18 @@ on:
     branches: [main]
     paths:
       - "README.md"
+      - "docs/**"
       - "facilitator/**"
       - "examples/**"
+      - "practice/*"
       - "scripts/**"
   pull_request:
     paths:
       - "README.md"
+      - "docs/**"
       - "facilitator/**"
       - "examples/**"
+      - "practice/*"
       - "scripts/**"
 
 jobs:
