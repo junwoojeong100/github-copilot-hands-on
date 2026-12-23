@@ -1,0 +1,11 @@
+{
+  "name": "orders-report",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Copilot 앱 워크숍 Lab 10-B 실습용 — 주문 CSV 매출 리포트 (의도적 버그 포함)",
+  "type": "module",
+  "scripts": {
+    "start": "node report.mjs ../../orders.csv",
+    "test": "node --test"
+  }
+}
