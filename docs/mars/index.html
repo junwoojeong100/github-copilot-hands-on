@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!--
+  화성 기지 ARES-7 — GitHub Copilot 앱 체험 임무 (단일 파일, 외부 리소스 없음)
+
+  · 임무      : <section class="mission" id="mN" data-express(핵심 코스 포함) data-power="능력 이름">
+  · 프롬프트  : <figure class="prompt" data-link="interactive|plan|autopilot">  — data-link 가 있으면 '앱에서 열기' 딥링크
+  · 교신 코드 : <form class="lock" data-code="FNV-1a 해시">  — 입력값은 영문 대문자·숫자만 남겨 비교합니다.
+  · 미션 팩   : 아래쪽 data-file 속성이 붙은 text/plain 블록들이 ZIP으로 묶입니다. 데이터를 바꾸면 코드·정답표도 함께 바꾸세요.
+  · 진행자    : 주소 끝에 ?facilitator=1
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>화성 기지 ARES-7 — GitHub Copilot 앱 체험 임무</title>
+<meta name="description" content="말로 시키고, 확인하고, 승인한다. 약 100분(핵심 60분) 동안 화성 기지를 구하며 GitHub Copilot 앱의 7가지 능력을 몸으로 익히는 체험 가이드.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e4673c'/%3E%3Ccircle cx='11' cy='12' r='3' fill='%237a2a17'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem('ares7:theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+:root{
+  --bg:#0a0e1a; --panel:#131a2e; --panel2:#0e1426; --line:#2d3759; --text:#e9edf8; --muted:#a8b2cd;
+  --accent:#ff8a5c; --accent-ink:#220d04; --cyan:#5eead4; --ok:#6ee7a0; --ok-ink:#052a15;
+  --warn:#fcd34d; --warn-bg:#33290a; --bad:#fda4af; color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#fbf7f4; --panel:#ffffff; --panel2:#f5efea; --line:#e1d5cc; --text:#1b1f2e; --muted:#535b6f;
+  --accent:#b23c08; --accent-ink:#ffffff; --cyan:#0b655d; --ok:#12693d; --ok-ink:#ffffff;
+  --warn:#704800; --warn-bg:#fdf0c6; --bad:#a3172a; color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;
+  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 140px 90px,#cfd8ff,transparent),radial-gradient(1.5px 1.5px at 230px 190px,#fff,transparent),radial-gradient(1px 1px at 90px 230px,#9fb0e6,transparent);
+  background-size:260px 260px}
+:root[data-theme=light] body::before{display:none}
+.wrap{width:100%;max-width:960px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+a{color:var(--cyan);text-underline-offset:3px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .5em}
+h2{font-size:1.55rem;letter-spacing:-.01em}
+h3{font-size:1.06rem}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.85}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:8px 14px;border-radius:10px;z-index:20}
+.skip:focus{left:8px}
+
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 95%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.08em;color:var(--text);text-decoration:none}
+.brand i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb38a,#c9512a)}
+.dots{display:flex;gap:6px;margin:0 auto}
+.dots a{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);font-size:.78rem;font-weight:800;text-decoration:none}
+.dots a.done{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+.dots a.skipped{border-style:dashed}
+.tools{display:flex;gap:8px;margin-left:auto;align-items:center}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.86rem;white-space:nowrap;background:var(--panel);font-variant-numeric:tabular-nums}
+.tool{border:1px solid var(--line);background:var(--panel);border-radius:99px;width:36px;height:36px}
+@media (max-width:860px){.dots{display:none}}
+@media (max-width:360px){.bar{gap:8px;padding:8px 12px}.brand span{display:none}}
+
+.hero{padding:56px 0 24px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px;align-items:center}
+.kicker{margin:0 0 10px;color:var(--accent);font-weight:900;letter-spacing:.14em;font-size:.8rem}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);letter-spacing:-.02em;margin-bottom:.45em}
+.hero h1 span{color:var(--accent)}
+.lede{font-size:1.08rem;margin:0 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:10px 18px;font-weight:800;text-decoration:none;color:var(--text)}
+.btn small{font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+.fine{color:var(--muted);font-size:.88rem;margin:14px 0 0}
+.planet svg{width:100%;max-width:320px;height:auto;display:block;margin:auto;color:var(--muted)}
+.ship{transform-origin:160px 160px;animation:spin 22s linear infinite}
+.puff{animation:puff 2.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+.puff:nth-of-type(2){animation-delay:.8s}
+.puff:nth-of-type(3){animation-delay:1.6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes puff{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(22px,-26px) scale(1.8)}}
+@media (max-width:720px){.hero{padding-top:28px}.hero .wrap{grid-template-columns:1fr}.planet{order:-1}.planet svg{max-width:170px}}
+
+.block{margin-top:44px}
+.block>h2 em{font-style:normal;color:var(--accent)}
+.lanes{display:grid;gap:12px}
+.lane{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.lane p{margin:0;font-weight:900}
+.lane.app{border-color:var(--accent)}
+.lane ol{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0}
+.lane li{position:relative;border:1px solid var(--line);border-radius:10px;padding:5px 11px;font-size:.92rem;background:var(--panel2)}
+.lane li+li::before{content:"→";position:absolute;left:-17px;top:5px;color:var(--muted)}
+.lane li.me{background:var(--warn-bg);border-color:var(--warn);color:var(--warn);font-weight:800}
+.legend{color:var(--muted);font-size:.86rem;margin:8px 0 0}
+@media (max-width:640px){.lane{grid-template-columns:1fr}.lane ol{flex-direction:column;gap:18px;align-items:flex-start}.lane li+li::before{content:"↓";left:14px;top:-22px}}
+
+.powers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:10px}
+.powers li{border:1px dashed var(--line);border-radius:14px;padding:14px 12px;background:var(--panel)}
+.powers span{font-size:1.6rem;display:block;line-height:1.2}
+.powers b{display:block}
+.powers small{color:var(--muted);line-height:1.45;display:block}
+.powers li.earned{border:2px solid var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent)}
+.powers li.earned b::after{content:" ✓";color:var(--ok)}
+
+.mapbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mapbar h2{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;padding:6px 14px;font-weight:800;font-size:.9rem}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.route a{display:block;text-align:center;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 4px;background:var(--panel);height:100%}
+.route b{display:block;color:var(--accent);font-size:1.05rem}
+.route span{display:block;font-weight:800;font-size:.86rem;line-height:1.4}
+.route small{display:block;color:var(--muted);font-size:.76rem}
+.route li.done a{border-color:var(--ok);box-shadow:inset 0 -4px 0 var(--ok)}
+.route li.skipped a{border-style:dashed}
+.route li.skipped small::after{content:" · 선택"}
+@media (max-width:860px){.route{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.openall{margin:10px 0 0;font-size:.88rem;color:var(--muted)}
+.openall button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:3px 12px;font-weight:700;color:var(--text)}
+
+.mission,.panel{margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.m-head{padding:22px 24px 8px;border-top:5px solid var(--accent)}
+.m-no{margin:0;color:var(--accent);font-weight:900;font-size:.8rem;letter-spacing:.12em}
+.m-head h2{margin:.15em 0 .35em}
+.m-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.m-meta span{font-size:.84rem;border:1px solid var(--line);border-radius:99px;padding:1px 10px;background:var(--panel2)}
+.m-body{padding:4px 24px 24px}
+.lockrow{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 24px 20px;color:var(--muted)}
+.lockrow button{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:5px 14px;font-weight:700;color:var(--text)}
+.mission.locked .m-body{display:none}
+.mission.locked .lockrow{display:flex}
+.mission.locked .m-head{border-top-color:var(--line)}
+.mission.done .m-head{border-top-color:var(--ok)}
+.setup{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:.86rem;color:var(--muted)}
+.setup b{border:1px solid var(--cyan);color:var(--cyan);border-radius:8px;padding:1px 9px;font-weight:800}
+.story{font-size:1.04rem;margin:6px 0 14px}
+.clockrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:.9rem}
+.clockrow .chips{display:inline-flex;flex-wrap:wrap;gap:6px}
+.clockrow button{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:2px 12px}
+.clockrow button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:var(--bg);font-weight:800}
+.sw{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:0 0 6px 44px;margin-bottom:12px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--accent);color:var(--accent);font-weight:900}
+.steps h3{margin:2px 0 4px}
+.steps p{margin:4px 0 8px}
+.note{font-size:.92rem;color:var(--muted)}
+.tip{border-left:4px solid var(--cyan);background:var(--panel2);border-radius:0 12px 12px 0;padding:8px 14px;margin:8px 0;font-size:.93rem}
+.prompt{margin:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden}
+.prompt figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);font-size:.82rem;font-weight:800;color:var(--muted)}
+.prompt .acts{display:flex;gap:6px;flex-wrap:wrap}
+.prompt .acts button,.prompt .acts a{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:3px 12px;font-size:.82rem;font-weight:800;text-decoration:none;color:var(--text)}
+.prompt .acts a{border-color:var(--accent);color:var(--accent)}
+.prompt pre{margin:0;padding:12px 14px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;line-height:1.65}
+.lock{margin:18px 0 0;border:2px dashed var(--accent);border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.lock label{display:block;font-weight:900;margin-bottom:8px}
+.lock .row{display:flex;gap:8px;flex-wrap:wrap}
+.lock input{flex:1;min-width:140px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:1.1rem;letter-spacing:.08em}
+.lock .msg{margin:8px 0 0;font-weight:800;min-height:1.7em}
+.lock details{font-size:.92rem}
+.lock.ok{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--panel))}
+.lock.ok .msg{color:var(--ok)}
+.lock.no .msg{color:var(--bad)}
+.lock.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.selfcheck{margin-top:16px}
+.after{margin:14px 0 0;border-radius:14px;padding:12px 16px;background:color-mix(in srgb,var(--cyan) 11%,var(--panel));border:1px solid var(--cyan);font-weight:700}
+.next{margin-top:14px}
+.gain{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.gain>div{border-radius:14px;padding:12px 14px;border:1px solid var(--line);background:var(--panel2)}
+.gain h4{margin:0 0 4px;font-size:.86rem}
+.gain p{margin:0;font-size:.93rem}
+.gain .app{border-color:var(--ok)}
+.gain .app h4{color:var(--ok)}
+.gain .mon{grid-column:1/-1}
+@media (max-width:640px){.gain{grid-template-columns:1fr}.m-head,.m-body,.lockrow{padding-left:16px;padding-right:16px}.steps>li{padding-left:40px}}
+.help{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:.93rem}
+summary{cursor:pointer;font-weight:800}
+.dial{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 16px}
+.dial div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center;background:var(--panel2);font-size:.88rem}
+.dial b{display:block;font-size:.95rem}
+.dial .on{border:2px solid var(--accent)}
+.fork{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin:0 0 16px}
+.fork .node{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:900;background:var(--panel2)}
+.fork ul{list-style:none;margin:0;padding:0 14px;display:grid;gap:6px;border-left:2px solid var(--accent);border-right:2px solid var(--accent)}
+.fork li{border:1px solid var(--accent);border-radius:10px;padding:4px 12px;font-size:.92rem}
+@media (max-width:560px){.fork{grid-template-columns:1fr}.fork .node{justify-self:center}}
+.pad{padding:22px 24px}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:.82rem}
+.bars{display:grid;gap:8px;margin:14px 0}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:.9rem}
+.bars i{display:block;height:14px;border-radius:99px;background:var(--muted);min-width:4px}
+.bars .real i{background:var(--ok)}
+.cert{margin-top:18px;border:3px double var(--accent);border-radius:18px;padding:24px;text-align:center}
+.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.badges span{border:1px solid var(--line);border-radius:99px;padding:3px 12px;color:var(--muted)}
+.badges span.earned{border-color:var(--ok);color:var(--ok);font-weight:800}
+.cert input{background:transparent;border:0;border-bottom:2px solid var(--accent);text-align:center;font-size:1.3rem;font-weight:900;width:12em;max-width:100%}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;border:0}
+.types legend{font-weight:800;margin-bottom:6px;padding:0}
+.types label{border:1px solid var(--line);border-radius:99px;padding:4px 14px;background:var(--panel2);cursor:pointer}
+.types input{accent-color:var(--accent);margin-right:6px}
+.field{display:block;font-weight:800}
+.field input{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:500}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0}
+.faq details p{margin:6px 0 0}
+footer{margin-top:48px;margin-bottom:40px;color:var(--muted);font-size:.86rem}
+footer button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 14px;color:var(--text)}
+[hidden]{display:none!important}
+html:not(.js) .needs-js{display:none}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media print{
+  :root,:root[data-theme]{--bg:#fff;--panel:#fff;--panel2:#f7f7f7;--line:#ccc;--text:#111;--muted:#444;--accent:#a23506;--accent-ink:#fff;--cyan:#0b655d;--ok:#12693d;--warn:#704800;--warn-bg:#fff6d8;color-scheme:light}
+  body::before,.bar,.cta,.planet,.acts,.clockrow,.lockrow,.next,.openall,.seg,#zip,.selfcheck,#cert-print{display:none!important}
+  .mission.locked .m-body{display:block!important}
+  .prompt,.lock,.gain>div,.cert{break-inside:avoid}
+  body.print-cert>*:not(main),body.print-cert main>*:not(#return),body.print-cert #return .m-head,body.print-cert #return .report{display:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="bar">
+  <a class="brand" href="#top" aria-label="ARES-7 맨 위로"><i aria-hidden="true"></i><span aria-hidden="true">ARES-7</span></a>
+  <nav class="dots needs-js" id="dots" aria-label="임무 바로가기"></nav>
+  <div class="tools needs-js">
+    <span class="chip" title="임무를 시작한 뒤 흐른 시간">⏱ <span id="clock">00:00</span></span>
+    <span class="chip">능력 <b id="power-count">0</b>/7</span>
+    <button type="button" class="tool" id="theme" aria-label="밝은 화면으로 바꾸기">☀️</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">GITHUB COPILOT 앱 · 체험 임무</p>
+      <h1>산소가 새고 있습니다.<br><span>당신에겐 AI 승무원이 있습니다.</span></h1>
+      <p class="lede">당신은 방금 화성 기지 <b>ARES-7</b>의 대장이 됐습니다. 전임자는 메모만 남기고 귀환선을 탔고, 산소 숫자가 이상합니다. <b>코딩은 필요 없습니다.</b> GitHub Copilot 앱에 <b>말로 시키고, 확인하고, 승인</b>하세요. 임무가 끝날 때쯤이면 이 앱이 왜 다른지 손으로 알게 됩니다.</p>
+      <div class="cta">
+        <button type="button" class="btn primary" data-course="full">🚀 전체 임무 <small>약 100분</small></button>
+        <button type="button" class="btn" data-course="express">⚡ 핵심만 <small>약 60분</small></button>
+      </div>
+      <p class="fine">GitHub 계정 · Copilot 앱 · Git만 있으면 됩니다. 인물과 데이터는 모두 가상입니다.</p>
+    </div>
+    <div class="planet" aria-hidden="true">
+      <svg viewBox="0 0 320 320">
+        <defs><radialGradient id="mars" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#ffb38a"/><stop offset=".45" stop-color="#e4673c"/><stop offset="1" stop-color="#6e2413"/></radialGradient></defs>
+        <circle cx="160" cy="160" r="140" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 8"/>
+        <circle cx="160" cy="170" r="96" fill="url(#mars)"/>
+        <g fill="#6e2413" opacity=".4"><ellipse cx="128" cy="140" rx="19" ry="11"/><ellipse cx="192" cy="202" rx="27" ry="15"/><circle cx="198" cy="140" r="8"/><circle cx="118" cy="206" r="10"/></g>
+        <path d="M134 80a26 22 0 0 1 52 0z" fill="#dfe6ff"/><rect x="128" y="78" width="64" height="9" rx="3" fill="#9fb0e6"/><rect x="154" y="66" width="12" height="12" rx="3" fill="#5eead4"/>
+        <g fill="#cfe9ff"><circle class="puff" cx="190" cy="70" r="4"/><circle class="puff" cx="190" cy="70" r="5"/><circle class="puff" cx="190" cy="70" r="3"/></g>
+        <g class="ship"><path d="M160 8c9 8 10 20 6 30h-12c-4-10-3-22 6-30z" fill="#e9edf8"/><circle cx="160" cy="24" r="3.5" fill="#0a0e1a"/><path d="M154 38l-6 8 8-3zM166 38l6 8-8-3z" fill="#ff8a5c"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="vs-title">
+  <h2 id="vs-title">챗봇은 <em>답</em>을 줍니다. Copilot 앱은 <em>일</em>을 합니다.</h2>
+  <div class="lanes">
+    <div class="lane"><p>💬 챗봇</p><ol><li>질문</li><li>답 읽기</li><li class="me">복사·붙여넣기</li><li class="me">직접 실행·확인</li><li class="me">다시 질문</li></ol></div>
+    <div class="lane app"><p>🛰️ Copilot 앱</p><ol><li>목표 말하기</li><li>파일 읽고 만들고 실행</li><li>바뀐 것 보여주기</li><li class="me">확인·승인</li></ol></div>
+  </div>
+  <p class="legend">노란 칸 = 내가 직접 해야 하는 일</p>
+</section>
+
+<section class="wrap block" aria-labelledby="pw-title">
+  <h2 id="pw-title">임무를 마치면 생기는 7가지 능력</h2>
+  <ul class="powers">
+    <li data-p="m1"><span aria-hidden="true">🧹</span><b>정리력</b><small>흩어진 자료를 한 장으로</small></li>
+    <li data-p="m2"><span aria-hidden="true">🔎</span><b>검증력</b><small>데이터에서 이상 징후 찾기</small></li>
+    <li data-p="m3"><span aria-hidden="true">🛠️</span><b>제작력</b><small>말로 화면과 도구 만들기</small></li>
+    <li data-p="m4"><span aria-hidden="true">👥</span><b>분신술</b><small>세 가지 일을 동시에</small></li>
+    <li data-p="m5"><span aria-hidden="true">📜</span><b>전수력</b><small>한 번 가르치면 계속</small></li>
+    <li data-p="m6"><span aria-hidden="true">🌙</span><b>불침번</b><small>정한 시간에 알아서</small></li>
+    <li data-p="m7"><span aria-hidden="true">🛂</span><b>결재권</b><small>모든 변경은 내가 승인</small></li>
+  </ul>
+</section>
+
+<section class="wrap block" aria-labelledby="map-title">
+  <div class="mapbar">
+    <h2 id="map-title">임무 지도</h2>
+    <div class="seg needs-js" role="group" aria-label="코스 선택">
+      <button type="button" data-course="full" aria-pressed="true">전체 100분</button>
+      <button type="button" data-course="express" aria-pressed="false">핵심 60분</button>
+    </div>
+  </div>
+  <ol class="route">
+    <li data-r="m0"><a href="#m0"><b>0</b><span>탑승</span><small>10분</small></a></li>
+    <li data-r="m1"><a href="#m1"><b>1</b><span>교신 복구</span><small>10분</small></a></li>
+    <li data-r="m2"><a href="#m2"><b>2</b><span>산소 추적</span><small>15분</small></a></li>
+    <li data-r="m3"><a href="#m3"><b>3</b><span>관제판</span><small>15분</small></a></li>
+    <li data-r="m4"><a href="#m4"><b>4</b><span>분신술</span><small>15분</small></a></li>
+    <li data-r="m5"><a href="#m5"><b>5</b><span>기지 수칙</span><small>10분</small></a></li>
+    <li data-r="m6"><a href="#m6"><b>6</b><span>불침번</span><small>8분</small></a></li>
+    <li data-r="m7"><a href="#m7"><b>7</b><span>지구 결재</span><small>10분</small></a></li>
+    <li><a href="#return"><b>★</b><span>귀환</span><small>7분</small></a></li>
+  </ol>
+  <p class="openall needs-js">임무는 앞 임무를 끝내면 차례로 열립니다. 미리 훑어보려면 <button type="button" id="open-all" aria-pressed="false">모두 열기</button></p>
+</section>
+
+<!-- 임무 0 · 탑승 -->
+<section class="wrap mission" id="m0" data-express>
+  <div class="card">
+    <header class="m-head">
+      <p class="m-no">MISSION 0 · 탑승</p>
+      <h2>승무원을 태우세요</h2>
+      <p class="m-meta"><span>⏱ 10분</span><span>저장소 연결 · 세션 · 첫 대화</span></p>
+    </header>
+    <div class="m-body">
+      <p class="story">기지 기록을 내 GitHub 저장소에 올리고 앱에 연결합니다. 저장소는 승무원이 일하는 <b>작업장</b>입니다.</p>
+      <ol class="steps">
+        <li>
+          <h3>앱 설치와 로그인</h3>
+          <p><a href="https://github.com/features/ai/github-app" target="_blank" rel="noopener noreferrer">GitHub Copilot 앱</a>을 설치해 GitHub 계정으로 로그인합니다. <a href="https://github.com/git-guides/install-git" target="_blank" rel="noopener noreferrer">Git</a>도 필요합니다.</p>
+          <p class="note">Copilot 플랜이 필요합니다(Free는 사용량 제한). 회사 계정은 관리자의 <b>GitHub Copilot app</b> 정책이 켜져 있어야 합니다.</p>
+        </li>
+        <li>
+          <h3>미션 팩 받기</h3>
+          <p><button type="button" class="btn primary needs-js" id="zip">⬇️ ares7-mission.zip 내려받기</button></p>
+          <p>압축을 풀면 <code>base</code> 폴더와 <code>README.md</code>가 나옵니다.</p>
+        </li>
+        <li>
+          <h3>비공개 저장소에 올리기</h3>
+          <p><a href="https://github.com/new" target="_blank" rel="noopener noreferrer">github.com/new</a> → 이름 <code>ares7</code> → <b>Private</b> → 다른 옵션 없이 <b>Create repository</b> → 화면의 <b>uploading an existing file</b> 링크 → <code>base</code> 폴더와 <code>README.md</code>를 끌어다 놓고 <b>Commit changes</b>.</p>
+        </li>
+        <li>
+          <h3>앱에 연결</h3>
+          <p>사이드바 <b>Sessions</b> 옆 <b>+</b> → <b>Add GitHub repository</b> → <code>ares7</code>. 다시 <b>+</b> → <b>Start session in</b>에서 <code>ares7</code>을 고릅니다.</p>
+        </li>
+        <li>
+          <h3>첫 인사</h3>
+          <p class="setup">⚙ 입력창 아래 <b>This computer</b><b>Current checkout</b><b>Interactive</b><b>Auto</b></p>
+          <figure class="prompt"><figcaption><span>입력창에 붙여 넣기</span></figcaption><pre>README.md와 base/ 폴더를 둘러보고, 이 기지에 무엇이 있는지 3줄로 알려줘.
+앞으로 너를 "부관"이라고 부를게.</pre></figure>
+          <p class="note">🛡 안전 수칙: 승인 창은 <b>읽고</b> 누르기 · 진짜 회사·개인 정보는 넣지 않기.</p>
+          <p class="tip">이후 임무의 <b>▶ 앱에서 열기</b>는 새 세션 화면에 프롬프트를 채워 줍니다. 저장소 <code>ares7</code>과 작업 공간을 고르고 <b>보내기는 내가</b> 누릅니다. 문장이 잘려 보이면 <b>복사</b>를 쓰세요.</p>
+        </li>
+      </ol>
+      <details class="help"><summary>회사 계정이라 저장소를 만들 수 없다면</summary>
+        <p>압축 푼 폴더를 <b>Open local folder</b>로 열고, 첫 요청으로 <code>이 폴더를 git 저장소로 초기화하고 첫 커밋을 만들어줘</code>를 보내세요. 뒤에서 <b>New worktree</b>가 보이지 않으면 Current checkout을 쓰고, 임무 7(PR)은 건너뜁니다.</p>
+      </details>
+      <div class="selfcheck needs-js"><button type="button" class="btn ok" data-done>✅ 부관이 대답했어요</button></div>
+      <p class="after" hidden>📡 부관 탑승 완료. 첫 임무: 전임 대장의 메모에서 진실을 찾으세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 임무 1 · 교신 복구 -->
+<section class="wrap mission" id="m1" data-express data-power="정리력">
+  <div class="card">
+    <header class="m-head">
+      <p class="m-no">MISSION 1 · 교신 복구</p>
+      <h2>흩어진 메모를 브리핑 한 장으로</h2>
+      <p class="m-meta"><span>⏱ 10분</span><span>🧹 정리력</span><span>파일 읽기 · Changes · 승인</span></p>
+    </header>
+    <div class="m-body">
+      <p class="setup">⚙ 새 세션 <b>Current checkout</b><b>Interactive</b></p>
+      <p class="story">남은 건 일지, 음성 메모, 포스트잇. 보급선 도착일부터 확인해야 하는데 <b>기록이 서로 어긋납니다.</b></p>
+      <ol class="steps">
+        <li><h3>시키기</h3>
+          <figure class="prompt" data-link="interactive"><figcaption><span>입력창에 붙여 넣기</span></figcaption><pre>base/handover/ 폴더의 파일을 모두 읽고, 신임 대장이 3분 안에 파악할 수 있는 인수인계 브리핑을
+base/reports/briefing.md 로 만들어줘.
+- 가장 급한 일 3가지
+- 일정과 숫자 (교신 시각, 보급선 도착 Sol 등)
+- 승무원 주의사항
+- 서로 어긋나는 정보는 최신 것을 채택하고 "⚠️ 바뀜: 이전 값 → 새 값"으로 표시
+추측하지 말고, 자료에 없으면 "확인 필요"라고 써줘.</pre></figure></li>
+        <li><h3>확인하기</h3>
+          <p>입력창 위의 <b>Changes</b>를 열어 <code>briefing.md</code>를 읽습니다. 그리고 "⚠️ 바뀜" 하나를 골라 원본 메모와 직접 대조하세요. <b>결재자는 당신입니다.</b></p></li>
+        <li><h3>말로 다듬기</h3>
+          <figure class="prompt"><figcaption><span>같은 세션에서 이어서</span></figcaption><pre>맨 위에 "오늘 할 일" 체크리스트를 추가하고, 일정은 표로 바꿔줘. 나머지는 그대로 둬.</pre></figure>
+          <p class="tip">🎙 타자 대신 말해도 됩니다: 앱 설정 → <b>Voice dictation</b>에서 단축키를 정하세요.</p></li>
+      </ol>
+      <form class="lock" data-code="b0e07daf">
+        <label for="c1">🔐 교신 코드 — 보급선은 몇 번째 Sol에 도착하나요?</label>
+        <div class="row"><input id="c1" autocomplete="off" inputmode="numeric" placeholder="Sol 번호"><button class="btn primary" type="submit">해독</button></div>
+        <p class="msg" role="status"></p>
+        <details><summary>힌트</summary><p>도착일은 한 번 바뀌었습니다. 부관에게 "보급선 도착일이 바뀐 적 있어?"라고 물어보세요.</p></details>
+      </form>
+      <p class="after" hidden>📡 보급선까지 33솔. 그런데 산소도 33솔을 버틸까요?</p>
+      <div class="gain">
+        <div><h4>챗봇이었다면</h4><p>파일 세 개를 열어 복사해 붙여 넣고, 답을 다시 문서에 옮겨 적었을 겁니다.</p></div>
+        <div class="app"><h4>Copilot 앱이라서</h4><p>폴더를 직접 읽고 파일로 저장하며, 무엇을 만들고 바꿨는지 <b>Changes</b>에 남깁니다.</p></div>
+        <p class="mon">📅 <b>월요일의 나:</b> 쌓인 메일·회의록·로그를 브리핑 한 장으로.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 임무 2 · 산소 추적 -->
+<section class="wrap mission" id="m2" data-express data-power="검증력">
+  <div class="card">
+    <header class="m-head">
+      <p class="m-no">MISSION 2 · 산소 추적</p>
+      <h2>산소는 언제부터 새기 시작했나</h2>
+      <p class="m-meta"><span>⏱ 15분</span><span>🔎 검증력</span><span>대화형 차트 · 데이터 정리 · 교차 계산</span></p>
+    </header>
+    <div class="m-body">
+      <p class="setup">⚙ 새 세션 <b>Current checkout</b><b>Interactive</b></p>
+      <p class="story">산소가 예상보다 빨리 줄고 있습니다. 센서 기록에는 함정이 있습니다. <b>첫 그래프를 믿지 마세요.</b></p>
+      <ol class="steps">
+        <li><h3>일단 그려 보기</h3>
+          <figure class="prompt" data-link="interactive"><figcaption><span>입력창에 붙여 넣기</span></figcaption><pre>base/sensors/oxygen.csv 를 읽고 솔(Sol)별 산소 소비량을 꺾은선 차트로 보여줘.</pre></figure>
+          <p class="note">그래프가 납작하게 눌리거나 점이 튀면 정상입니다(센서 오류와 단위가 섞여 있습니다). 부관이 알아서 걸렀다면 <b>무엇을 왜 뺐는지</b> 물어보세요. 차트는 종류를 바꾸거나 PNG로 저장할 수 있습니다.</p></li>
+        <li><h3>함정 걷어내기</h3>
+          <figure class="prompt"><figcaption><span>같은 세션에서 이어서</span></figcaption><pre>이상한 행(중복, 센서 오류 값, 빈 값, 단위가 다른 값)을 모두 표로 보여줘.
+원본 파일은 고치지 말고, 정리한 값으로 차트를 다시 그려줘.
+그리고 산소 소비가 갑자기 늘기 시작한 첫 Sol이 언제인지 알려줘.</pre></figure></li>
+        <li><h3>얼마나 버틸 수 있나</h3>
+          <figure class="prompt"><figcaption><span>같은 세션에서 이어서</span></figcaption><pre>base/sensors/tank.txt 와 base/comms.txt 를 보고, 지금 속도면 산소가 몇 솔 버티는지,
+누출을 막으면 몇 솔인지 계산해줘. 비상 예비분은 쓰지 않아.
+결론을 첫 줄에 한 문장으로 쓰고 계산식을 보여줘.</pre></figure></li>
+      </ol>
+      <form class="lock" data-code="36ec8994">
+        <label for="c2">🔐 교신 코드 — 산소 소비가 늘기 시작한 첫 Sol은?</label>
+        <div class="row"><input id="c2" autocomplete="off" inputmode="numeric" placeholder="Sol 번호"><button class="btn primary" type="submit">해독</button></div>
+        <p class="msg" role="status"></p>
+        <details><summary>힌트</summary><p>중복·오류 값·g 단위를 정리한 차트에서 계단처럼 올라가는 첫 날입니다. 전임 대장은 그날 밤 무언가를 들었습니다.</p></details>
+      </form>
+      <p class="after" hidden>📡 누출을 못 막으면 약 22솔이라 보급선보다 11솔 모자랍니다. 막으면 약 34솔, 딱 1솔 여유. 수리가 급합니다.</p>
+      <div class="gain">
+        <div><h4>챗봇이었다면</h4><p>표를 붙여 넣고, 그래프는 스프레드시트에서 따로 그리고, 함정은 눈으로 찾아야 했습니다.</p></div>
+        <div class="app"><h4>Copilot 앱이라서</h4><p>파일을 직접 읽어 계산하고 대화 안에 <b>대화형 차트</b>를 그립니다. 원본은 그대로 두고, 무엇을 뺐는지 따져 물을 수 있습니다.</p></div>
+        <p class="mon">📅 <b>월요일의 나:</b> 매출·설문·장애 로그에서 "언제부터 이상했지?" 찾기.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 임무 3 · 관제판 -->
+<section class="wrap mission" id="m3" data-power="제작력">
+  <div class="card">
+    <header class="m-head">
+      <p class="m-no">MISSION 3 · 관제판</p>
+      <h2>말로 만드는 기지 관제판</h2>
+      <p class="m-meta"><span>⏱ 15분</span><span>🛠️ 제작력</span><span>Plan 모드 · 만들기 · 미리보기 · 캔버스</span></p>
+    </header>
+    <div class="m-body">
+      <p class="setup">⚙ 새 세션 <b>Current checkout</b><b>Plan</b></p>
+      <p class="story">승무원 모두가 한눈에 볼 화면이 필요합니다. 만들 줄 몰라도 됩니다. <b>계획을 검토하고 승인</b>하면 됩니다.</p>
+      <div class="dial" role="group" aria-label="자율성 세 단계">
+        <div><b>Interactive</b>옆에서 함께</div><div class="on"><b>Plan</b>계획 먼저, 승인 후 실행</div><div><b>Autopilot</b>끝까지 알아서</div>
+      </div>
+      <ol class="steps">
+        <li><h3>계획부터</h3>
+          <figure class="prompt" data-link="plan"><figcaption><span>입력창에 붙여 넣기 (Plan)</span></figcaption><pre>base/ 폴더의 데이터로 한 화면짜리 "기지 관제판" 웹페이지를 만드는 계획을 세워줘.
+- 산소가 버티는 솔 수와 누출 경보
+- 보급선까지 남은 솔
+- 10솔 안에 바닥나는 재고 품목 (빨간 경고)
+- 오늘 가장 급한 정비 작업
+HTML 파일 하나(base/dashboard.html)로, 인터넷 없이 열리고 휴대폰에서도 보기 좋게.</pre></figure></li>
+        <li><h3>검토하고 승인</h3>
+          <p>빠진 것이 있으면 말로 고친 뒤 승인합니다. 승인할 때 <b>Interactive</b>나 <b>Autopilot</b>을 고를 수 있습니다.</p></li>
+        <li><h3>열어 보고 고치기</h3>
+          <figure class="prompt"><figcaption><span>만들기가 끝나면</span></figcaption><pre>base/dashboard.html 을 오른쪽 패널 브라우저에서 열어줘.</pre></figure>
+          <p class="note">열리지 않으면 폴더에서 파일을 더블클릭하세요.</p>
+          <p class="tip">🔎 <b>검증:</b> 관제판의 산소 일수가 임무 2의 결론(약 22솔)과 같은가요? 더 길게 나왔다면 누출 전 데이터까지 평균 낸 것일 수 있습니다. <code>누출 이후 소비량으로 다시 계산해</code>라고 하세요.</p>
+          <figure class="prompt"><figcaption><span>보면서 말로 수정</span></figcaption><pre>바닥나기 직전인 품목을 맨 위로 올리고 글씨를 키워줘.
+산소가 보급선 도착 전에 떨어지면 화면 맨 위에 붉은 경보 띠를 띄워줘.</pre></figure></li>
+        <li><h3>보너스: 함께 만지는 화면, 캔버스</h3>
+          <figure class="prompt"><figcaption><span>같은 세션에서</span></figcaption><pre>/create-canvas ARES-7 작업 보드: base/maintenance.md 의 정비 작업을 카드로 보여주고,
+내가 "완료"를 누르면 너도 알 수 있게 해줘. 네가 작업을 추가하면 화면에 바로 나타나야 해.
+원본 파일은 읽기만 해.</pre></figure>
+          <p class="note">캔버스는 나와 AI가 <b>같은 화면</b>을 함께 쓰는 공간입니다. 만든 코드는 내 컴퓨터에서 실행되니 팀에 공유하기 전에는 검토하세요.</p></li>
+      </ol>
+      <form class="lock" data-code="310ca263">
+        <label for="c3">🔐 교신 코드 — 관제판에서 10솔 안에 바닥나는 품목은 몇 개?</label>
+        <div class="row"><input id="c3" autocomplete="off" inputmode="numeric" placeholder="개수"><button class="btn primary" type="submit">해독</button></div>
+        <p class="msg" role="status"></p>
+        <details><summary>힌트</summary><p>남은 솔 = 재고 ÷ 하루 사용량. 하루 사용량이 0인 품목은 바닥나지 않습니다.</p></details>
+      </form>
+      <p class="after" hidden>📡 필터·커피·의료 키트·비료가 보급선보다 먼저 바닥납니다. 커피가 가장 비극적입니다.</p>
+      <div class="gain">
+        <div><h4>챗봇이었다면</h4><p>코드를 받아 저장하고, 직접 열고, 오류를 복사해 다시 묻기를 반복했을 겁니다.</p></div>
+        <div class="app"><h4>Copilot 앱이라서</h4><p><b>계획 → 승인 → 만들기 → 미리보기 → 말로 수정</b>이 한 창에서 이어집니다.</p></div>
+        <p class="mon">📅 <b>월요일의 나:</b> 팀 현황판, 행사 안내 페이지, 작은 사내 도구.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 임무 4 · 분신술 -->
+<section class="wrap mission" id="m4" data-express data-power="분신술">
+  <div class="card">
+    <header class="m-head">
+      <p class="m-no">MISSION 4 · 분신술</p>
+      <h2>세 가지 일을, 동시에</h2>
+      <p class="m-meta"><span>⏱ 15분</span><span>👥 분신술</span><span>병렬 세션 · 독립 작업 공간 · 합치기</span></p>
+    </header>
+    <div class="m-body">
+      <p class="setup">⚙ 세션 3개 <b>New worktree</b><b>Autopilot</b><b>Assisted</b></p>
+      <p class="story">수리 일정, 알레르기를 반영한 식단, 지구 교신문. 전부 오늘입니다. 하나씩 하면 늦습니다.</p>
+      <div class="fork" role="img" aria-label="main에서 세 세션이 갈라져 동시에 일하고 다시 합쳐집니다">
+        <span class="node">main</span><ul><li>🔧 세션 A · 수리 일정</li><li>🍲 세션 B · 식단표</li><li>📡 세션 C · 지구 교신</li></ul><span class="node">합치기</span>
+      </div>
+      <ol class="steps">
+        <li><h3>세션 세 개를 연달아 열기</h3>
+          <p><b>앞 세션이 끝나길 기다리지 말고</b> 하나씩 보냅니다. 권한은 모드 메뉴 → <b>Tool permissions → Assisted</b>(안전하다고 판단한 요청만 자동 승인). 메뉴에서 고르면 기본값이 되니 끝나면 <b>Ask every time</b>으로 되돌리세요.</p>
+          <figure class="prompt" data-link="autopilot"><figcaption><span>세션 A · 수리</span></figcaption><pre>base/maintenance.md 와 base/crew.md 를 읽고 오늘의 정비 일정표를 base/reports/repair-plan.md 로 만들어줘.
+긴급(🔴) 작업부터, 같은 담당자의 시간이 겹치지 않게.
+파일 끝에 "암호 조각 A: (긴급 작업 예상 시간의 합)"을 적어줘. 다 끝나면 이 파일만 커밋해줘.</pre></figure>
+          <figure class="prompt" data-link="autopilot"><figcaption><span>세션 B · 식단</span></figcaption><pre>base/pantry.csv 와 base/crew.md 를 읽고 앞으로 7솔의 식단표를 base/reports/meal-plan.md 로 만들어줘.
+모두가 함께 먹는 끼니에서는 누구든 알레르기가 있는 팩을 빼.
+파일 끝에 "암호 조각 B: (뺀 팩 종류 수)"를 적어줘. 다 끝나면 이 파일만 커밋해줘.</pre></figure>
+          <figure class="prompt" data-link="autopilot"><figcaption><span>세션 C · 교신</span></figcaption><pre>base/comms.txt 를 읽고 지구 관제센터에 보낼 교신문을 base/reports/earth-message.md 로 써줘.
+200자 이내로, 산소 누출이 확인돼 오늘 수리한다는 것과 보급선 일정 확인 요청을 담아.
+파일 끝에 "암호 조각 C: (메시지를 보내고 답장을 받기까지 최소 몇 분)"을 적어줘. 다 끝나면 이 파일만 커밋해줘.</pre></figure></li>
+        <li><h3>지켜보고 합치기</h3>
+          <p>사이드바에서 세 세션이 <b>동시에</b> 도는 것을 확인하세요. 끝나면 처음 쓰던 세션으로 돌아옵니다.</p>
+          <figure class="prompt"><figcaption><span>처음 쓰던 세션에서</span></figcaption><pre>병렬 세션 3개가 각자 브랜치에 커밋한 base/reports/ 파일 3개를 지금 브랜치로 가져와줘.
+충돌이 있으면 멈추고 알려줘.</pre></figure>
+          <p class="note"><b>New worktree</b>가 보이지 않으면 Current checkout에서 셋을 동시에 돌려도 됩니다(파일이 서로 다릅니다). 그때는 합치기를 건너뜁니다.</p></li>
+      </ol>
+      <form class="lock" data-code="327b9e8">
+        <label for="c4">🔐 교신 코드 — 세 파일의 암호 조각 A-B-C</label>
+        <div class="row"><input id="c4" autocomplete="off" placeholder="예: 1-2-3"><button class="btn primary" type="submit">해독</button></div>
+        <p class="msg" role="status"></p>
+        <details><summary>힌트</summary><p>A는 🔴 작업 시간의 합, B는 공용 식단에서 뺀 팩 <b>종류</b> 수, C는 편도가 아니라 <b>왕복</b>입니다.</p></details>
+      </form>
+      <p class="after" hidden>📡 수리 일정·식단표·교신문이 한꺼번에 완성됐습니다. 한결은 오늘 일곱 시간을 일해야 합니다.</p>
+      <div class="gain">
+        <div><h4>챗봇이었다면</h4><p>대화 하나가 끝나야 다음 일을 시켰고, 세 가지 맥락이 한곳에 섞였습니다.</p></div>
+        <div class="app"><h4>Copilot 앱이라서</h4><p>세션마다 <b>독립된 작업 공간과 브랜치</b>에서 동시에 일하고, 결과만 골라 합칩니다.</p></div>
+        <p class="mon">📅 <b>월요일의 나:</b> 보고서·공지·분석을 동시에 맡기고 검토만.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 임무 5 · 기지 수칙 -->
+<section class="wrap mission" id="m5" data-power="전수력">
+  <div class="card">
+    <header class="m-head">
+      <p class="m-no">MISSION 5 · 기지 수칙</p>
+      <h2>한 번 가르치고, 계속 따르게</h2>
+      <p class="m-meta"><span>⏱ 10분</span><span>📜 전수력</span><span>커스텀 인스트럭션 · 두 번째 의견</span></p>
+    </header>
+    <div class="m-body">
+      <p class="setup">⚙ <b>Current checkout</b><b>Interactive</b></p>
+      <p class="story">매번 "단위 붙이고, 모르면 모른다고 해"를 반복할 순 없습니다. <b>기지 수칙</b>을 파일로 만들면 새 세션들이 따릅니다.</p>
+      <ol class="steps">
+        <li><h3>수칙 만들기</h3>
+          <figure class="prompt"><figcaption><span>Current checkout 세션에서</span></figcaption><pre>앞으로 이 기지의 모든 에이전트가 지킬 수칙을 .github/copilot-instructions.md 에 만들어줘.
+1) 모든 답변과 문서는 한국어
+2) 보고서 첫 줄은 경보 등급(🟢/🟡/🔴)과 한 줄 결론
+3) 모든 숫자에는 단위와 근거 파일
+4) 확실하지 않으면 "확인 필요"
+5) 보고서 마지막 줄은 "— ARES-7 · 대장 확인 대기"
+만든 뒤 이 파일만 커밋해줘.</pre></figure></li>
+        <li><h3>새 세션에서 시험 (형식 얘기 없이)</h3>
+          <figure class="prompt" data-link="interactive"><figcaption><span>새 세션에 붙여 넣기</span></figcaption><pre>base/ 의 자료를 읽고 오늘 기지 상태를 보고해줘.</pre></figure>
+          <p>첫 줄의 경보 등급, 숫자의 단위와 근거, 마지막 줄을 확인하세요.</p></li>
+        <li><h3>두 번째 의견 받기</h3>
+          <figure class="prompt"><figcaption><span>같은 세션에서</span></figcaption><pre>/rubber-duck 방금 보고에서 판단이 틀렸거나 놓친 위험이 있는지 지적해줘.</pre></figure>
+          <p class="note">다른 모델이 비평합니다. 채택할지는 당신이 정합니다.</p></li>
+      </ol>
+      <form class="lock" data-code="c65e3a57">
+        <label for="c5">🔐 교신 코드 — 새 세션 보고 마지막 줄의 호출부호는?</label>
+        <div class="row"><input id="c5" autocomplete="off" placeholder="호출부호"><button class="btn primary" type="submit">해독</button></div>
+        <p class="msg" role="status"></p>
+        <details><summary>힌트</summary><p>수칙 5번입니다. 보고에 없다면 <code>.github/copilot-instructions.md</code>가 생겼는지, 새 세션이 Current checkout인지 확인하세요.</p></details>
+      </form>
+      <p class="after" hidden>📡 이제 누가 새로 탑승해도 기지 방식대로 일합니다.</p>
+      <div class="gain">
+        <div><h4>챗봇이었다면</h4><p>새 대화를 열 때마다 같은 당부를 반복했습니다.</p></div>
+        <div class="app"><h4>Copilot 앱이라서</h4><p><b>수칙 파일 한 번</b>이면 됩니다. 저장소에 함께 있어 팀원도 같은 수칙을 씁니다.</p></div>
+        <p class="mon">📅 <b>월요일의 나:</b> 우리 팀 보고 양식, 말투, 금지 사항을 파일로.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 임무 6 · 불침번 -->
+<section class="wrap mission" id="m6" data-power="불침번">
+  <div class="card">
+    <header class="m-head">
+      <p class="m-no">MISSION 6 · 불침번</p>
+      <h2>당신이 자는 동안</h2>
+      <p class="m-meta"><span>⏱ 8분</span><span>🌙 불침번</span><span>Automations</span></p>
+    </header>
+    <div class="m-body">
+      <p class="setup">⚙ 사이드바 <b>Automations</b><b>저장소 ares7</b></p>
+      <p class="story">내일 아침 7시, 당신은 자고 있습니다. 점검 보고는 누가 만들까요?</p>
+      <ol class="steps">
+        <li><h3>자동화 만들기</h3>
+          <p><b>▶ 앱에서 열기</b>를 누르거나, <b>Automations → Create automation → Create manually</b>에서 이름 <code>ARES-7 아침 점검</code>, 트리거 <b>매일 07:00</b>, 저장소 <code>ares7</code>을 넣습니다.</p>
+          <figure class="prompt" data-automation="ARES-7 아침 점검"><figcaption><span>자동화 프롬프트</span></figcaption><pre>base/ 의 최신 데이터를 읽고 base/reports/daily.md 에 아침 점검 보고를 써줘.
+산소·재고 경보와 오늘 할 일 3가지만.</pre></figure></li>
+        <li><h3>지금 한 번 실행</h3>
+          <p><b>Create</b> 옆 드롭다운 → <b>Create and run</b>. 실행 기록에서 세션을 열어 <code>daily.md</code>를 확인합니다. 수칙이 여기에도 적용됐나요?</p></li>
+        <li><h3>끄기</h3>
+          <p>확인했으면 자동화를 <b>일시정지하거나 삭제</b>하세요. 켜 두면 매일 크레딧을 씁니다.</p>
+          <p class="note">로컬 자동화는 컴퓨터와 앱이 켜져 있어야 돕니다. 꺼져 있어도 돌게 하려면 클라우드 자동화를 쓰되, 프롬프트와 로그가 저장소를 볼 수 있는 사람에게 보이니 비밀은 넣지 마세요.</p></li>
+      </ol>
+      <div class="selfcheck needs-js"><button type="button" class="btn ok" data-done>✅ 자동 보고가 만들어졌어요</button></div>
+      <p class="after" hidden>📡 내일 07:00, 당신이 눈뜨기 전에 보고가 기다립니다.</p>
+      <div class="gain">
+        <div><h4>챗봇이었다면</h4><p>내가 열고 물어야만 답했습니다.</p></div>
+        <div class="app"><h4>Copilot 앱이라서</h4><p>정한 시간에 <b>알아서 실행</b>하고 결과를 남깁니다.</p></div>
+        <p class="mon">📅 <b>월요일의 나:</b> 아침 브리핑, 주간 요약, 새 이슈 분류.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 임무 7 · 지구 결재 -->
+<section class="wrap mission" id="m7" data-power="결재권">
+  <div class="card">
+    <header class="m-head">
+      <p class="m-no">MISSION 7 · 지구 결재</p>
+      <h2>승인 없는 변경은 지구에 못 갑니다</h2>
+      <p class="m-meta"><span>⏱ 10분</span><span>🛂 결재권</span><span>/review · Pull Request · Merge</span></p>
+    </header>
+    <div class="m-body">
+      <p class="setup">⚙ 처음 쓰던 세션 <b>Current checkout</b></p>
+      <p class="story">AI가 만든 것은 <b>사람이 확인하고 결재</b>합니다. 지구 관제센터에 올리는 결재 문서가 Pull Request입니다.</p>
+      <ol class="steps">
+        <li><h3>보내기 전에 점검</h3>
+          <figure class="prompt"><figcaption><span>입력창에 붙여 넣기</span></figcaption><pre>/review</pre></figure></li>
+        <li><h3>결재 올리기</h3>
+          <figure class="prompt"><figcaption><span>같은 세션에서</span></figcaption><pre>지금까지의 결과를 mission/ares7 브랜치에 커밋해 GitHub에 올리고 Pull Request를 만들어줘.
+제목은 "ARES-7 Sol 240 임무 보고", 본문에는 산소 결론, 만든 파일, 사람이 확인해야 할 것을 짧게 적어줘.</pre></figure>
+          <p class="note">커밋·푸시 승인 창을 <b>읽고</b> 누르세요.</p></li>
+        <li><h3>지구의 승인</h3>
+          <p>입력창 위 <b>PR</b>을 눌러 설명과 변경을 확인합니다. Draft라면 <b>Ready for review</b>를 누른 뒤 <b>Merge</b>.</p>
+          <p class="note"><b>Agent Merge</b>를 켜면 리뷰 코멘트와 실패한 체크까지 처리하고 머지합니다. 연습 저장소에서만 써 보세요.</p></li>
+      </ol>
+      <div class="selfcheck needs-js"><button type="button" class="btn ok" data-done>✅ 승인(Merge)했어요</button></div>
+      <p class="after" hidden>📡 지구 관제센터: "결재 확인. 수고했습니다, 대장."</p>
+      <div class="gain">
+        <div><h4>챗봇이었다면</h4><p>누가 무엇을 검토하고 반영했는지 흩어졌습니다.</p></div>
+        <div class="app"><h4>Copilot 앱이라서</h4><p>변경 확인 → 리뷰 → PR 승인까지 한곳에서, <b>기록이 남습니다.</b></p></div>
+        <p class="mon">📅 <b>월요일의 나:</b> AI 결과물을 팀이 검토·승인하는 절차.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 귀환 -->
+<section class="wrap panel" id="return">
+  <div class="card">
+    <header class="m-head">
+      <p class="m-no">★ 귀환 보고</p>
+      <h2>오늘 무슨 일이 있었나</h2>
+    </header>
+    <div class="m-body">
+      <div class="report">
+        <ol class="steps">
+          <li><h3>앱에게 물어보기</h3>
+            <figure class="prompt"><figcaption><span>아무 세션에서</span></figcaption><pre>/chronicle standup</pre></figure>
+            <p class="note">세션 기록으로 오늘 한 일을 요약합니다. <code>/usage</code>로 사용량도 확인하세요.</p></li>
+        </ol>
+        <div class="needs-js">
+          <h3>내가 직접 했다면 vs 실제</h3>
+          <div class="bars" id="bars"></div>
+          <p class="note" id="bars-note">임무마다 "직접 했다면?"을 고르면 여기에서 비교됩니다.</p>
+        </div>
+      </div>
+      <div class="cert needs-js">
+        <p class="kicker">ARES-7 귀환 인증</p>
+        <p><input id="cert-name" aria-label="이름" placeholder="이름을 적으세요"> 대장</p>
+        <p id="cert-line"></p>
+        <div class="badges" id="cert-badges"></div>
+        <button type="button" class="btn" id="cert-print">🖨️ 인증서 인쇄</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 내 일에 태우기 -->
+<section class="wrap panel needs-js" id="bring">
+  <div class="card pad">
+    <h2>월요일, 내 일에 태우기</h2>
+    <p>내 업무 하나를 적으면 <b>앱에 바로 쓸 첫 요청</b>을 만들어 드립니다.</p>
+    <label class="field" for="task">반복하거나 미뤄 둔 일<input id="task" placeholder="예: 매주 고객 문의를 유형별로 정리해 팀에 공유"></label>
+    <fieldset class="types">
+      <legend>어떤 일에 가깝나요?</legend>
+      <label><input type="radio" name="type" value="sort" checked>흩어진 것 정리</label>
+      <label><input type="radio" name="type" value="analyze">데이터 확인</label>
+      <label><input type="radio" name="type" value="make">화면·도구 만들기</label>
+      <label><input type="radio" name="type" value="multi">여러 일 동시에</label>
+      <label><input type="radio" name="type" value="routine">반복 업무</label>
+    </fieldset>
+    <figure class="prompt" id="mine" data-link="interactive"><figcaption><span>나만의 첫 요청</span></figcaption><pre></pre></figure>
+    <p class="tip" id="mine-tip" role="status"></p>
+    <p class="note">주소에 문장이 담기므로 <b>▶ 앱에서 열기</b>를 쓸 때는 비밀 정보를 적지 마세요.</p>
+  </div>
+</section>
+
+<!-- 막혔을 때 -->
+<section class="wrap panel faq" id="help">
+  <div class="card pad">
+    <h2>🆘 막혔을 때</h2>
+    <details><summary>교신 코드가 맞지 않아요</summary><p>부관에게 <code>계산 과정을 단계별로 보여주고, 빠뜨린 조건이 있는지 다시 확인해줘</code>라고 하세요. 힌트를 열거나, 잠긴 임무는 <b>그냥 열기</b>로 건너뛸 수 있습니다.</p></details>
+    <details><summary>New worktree가 보이지 않아요</summary><p>git 저장소가 아닌 로컬 폴더로 열었을 수 있습니다. Current checkout을 쓰세요.</p></details>
+    <details><summary>만든 파일이 다음 임무에서 안 보여요</summary><p>세션이 <b>New worktree</b>로 열렸을 수 있습니다. 임무 4 외에는 <b>Current checkout</b>을 고르세요.</p></details>
+    <details><summary>승인 창이 너무 자주 떠요</summary><p>입력창에 <code>/permissions assisted</code>를 입력하면 이 세션만 안전하다고 판단한 요청을 자동 승인합니다.</p></details>
+    <details><summary>자동화가 실행되지 않아요</summary><p>로컬 자동화는 컴퓨터와 앱이 켜져 있어야 합니다. 카드의 ▶로 바로 실행할 수 있습니다.</p></details>
+    <details><summary>사용량이 걱정돼요</summary><p><code>/usage</code>로 확인하고, 모델은 <b>Auto</b>를 쓰세요. 병렬 세션과 자동화는 사용량이 더 듭니다.</p></details>
+  </div>
+</section>
+
+<section class="wrap panel" id="facilitator" hidden>
+  <div class="card pad">
+    <h2>🧭 진행자 화면</h2>
+    <p><b>전날:</b> 참가자 앱 설치·로그인, Git, Copilot 사용 권한과 앱 정책, 비공개 저장소 생성 가능 여부, 네트워크를 확인하고 <b>진행자가 먼저 한 번</b> 끝까지 해 보세요.</p>
+    <table>
+      <thead><tr><th>임무</th><th>교신 코드</th><th>확인할 것</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>273</code></td><td>일지의 268 → 273 변경을 잡았는지</td></tr>
+        <tr><td>2</td><td><code>229</code></td><td>산소: 누출 시 약 22솔, 수리 시 약 34솔 (보급선은 33솔 뒤)</td></tr>
+        <tr><td>3</td><td><code>4</code></td><td>공기 필터 6 · 커피 7.5 · 의료 키트 8 · 비료 9솔</td></tr>
+        <tr><td>4</td><td><code>9-2-28</code></td><td>긴급 작업 4+3+2시간 · 땅콩·새우 팩 2종 · 왕복 14×2분</td></tr>
+        <tr><td>5</td><td><code>ARES-7</code></td><td>형식을 말하지 않아도 수칙이 적용됐는지</td></tr>
+        <tr><td>0·6·7</td><td>자가 확인</td><td>대답 · 자동 보고 · PR 머지</td></tr>
+      </tbody>
+    </table>
+    <p><b>운영 팁:</b> 2인 1조(한 명은 입력, 한 명은 지시 낭독). "문장은 옆 사람과 달라도 정상, <b>숫자는 같아야 정상</b>"이라고 안내하세요.</p>
+    <p><b>AI가 틀리기 쉬운 곳(검증 교육 소재):</b> 관제판의 산소를 전체 기간 평균으로 계산해 28솔로 표시 · 상태 보고에서 6솔치 공기 필터를 "충분"으로 판단.</p>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>앱 기능 이름과 동작은 GitHub 공식 문서(2026년 12월 23일 확인)를 따랐습니다:
+    <a href="https://docs.github.com/copilot/get-started/quickstart-copilot-app" target="_blank" rel="noopener noreferrer">시작하기</a> ·
+    <a href="https://docs.github.com/copilot/how-tos/github-copilot-app/agent-sessions" target="_blank" rel="noopener noreferrer">세션</a> ·
+    <a href="https://docs.github.com/copilot/reference/github-copilot-app-reference/slash-commands" target="_blank" rel="noopener noreferrer">슬래시 커맨드</a> ·
+    <a href="https://docs.github.com/copilot/how-tos/github-copilot-app/using-automations" target="_blank" rel="noopener noreferrer">자동화</a> ·
+    <a href="https://docs.github.com/copilot/how-tos/github-copilot-app/working-with-canvas-extensions" target="_blank" rel="noopener noreferrer">캔버스</a> ·
+    <a href="https://docs.github.com/copilot/how-tos/github-copilot-app/open-with-deep-links" target="_blank" rel="noopener noreferrer">딥링크</a></p>
+  <p>임무 1~5의 핵심 프롬프트와 교신 코드는 앱과 같은 엔진인 GitHub Copilot CLI로 실행해 확인했습니다(캔버스·<code>/rubber-duck</code>·자동화·PR 단계는 제외). 앱 화면을 처음부터 끝까지 클릭해 검증하지는 않았으니, 워크숍 전에 한 번 직접 해 보세요. 메뉴 이름은 버전에 따라 조금 다를 수 있습니다.</p>
+  <p class="needs-js"><button type="button" id="reset">↺ 처음부터 다시</button></p>
+</footer>
+</main>
+
+<script type="text/plain" data-file="README.md"># ARES-7 미션 팩
+
+GitHub Copilot 앱 체험용 **가상** 데이터입니다. 실제 사람·장소·수치와 관계없습니다.
+
+- base/handover/ : 전임 대장이 남긴 메모
+- base/sensors/  : 산소 센서 기록과 탱크 상태
+- base/          : 재고, 정비 목록, 식량, 통신, 승무원
+</script>
+<script type="text/plain" data-file="base/handover/commander-log.md"># 전임 대장 태오의 기지 일지 (발췌)
+
+## Sol 207
+산소 필터 교체한 것 같음. 서류는 나중에.
+
+## Sol 214
+정정: 필터는 207이 아니라 오늘(214) 교체했다. 207은 청소만 했음.
+
+## Sol 226
+보급선 지구에서 출발 확정. 도착 예정은 Sol 268이라고 함.
+
+## Sol 229
+밤에 거주동 B 쪽에서 쉭- 하는 소리를 들은 것 같다. 피곤해서 그런가.
+
+## Sol 233
+누리한테 땅콩 든 식량팩은 절대 주지 말 것. 서아는 새우 안 됨. (자꾸 잊는다)
+
+## Sol 236
+지구 교신: 보급선 5솔 지연. 새 도착 예정은 Sol 273.
+
+## Sol 238
+내일 귀환선을 탄다. 새 대장, 산소 숫자가 좀 이상하니 꼭 확인해 줘. 건투를!
+</script>
+<script type="text/plain" data-file="base/handover/voice-memo.txt">[음성 메모 받아쓰기 · Sol 237 · 전임 대장 태오]
+
+어... 인수인계 몇 개만 말할게. 지구 교신 창은 매일 14시에서 14시 40분이야. 놓치면 다음 날까지 기다려야 해.
+태양광 패널 3번... 아니 2번이었나... 아 3번. 3번 먼지 청소해야 돼. 발전량이 떨어졌어. 그거 급해.
+온실 펌프에서 소리 나면 누리 불러. 내가 건드렸다가 토마토 다 죽일 뻔했어.
+보급선은 268이라고 했었는데 최근 교신에서 바뀌었으니까 일지 확인해.
+아 그리고 서아가 의료 키트 재고 좀 봐 달래.
+</script>
+<script type="text/plain" data-file="base/handover/sticky-notes.txt">- 에어록 2번 문 패킹 교체 (한결?) 급함!
+- 토마토 물: 누리 담당
+- 의료 키트 재고 확인 (서아 요청)
+- 거주동 B 압력 게이지 꼭 볼 것!!
+- 커피 아끼기 ☕
+</script>
+<script type="text/plain" data-file="base/sensors/oxygen.csv">sol,o2_used,unit,sensor
+210,3.38,kg,A
+211,3.41,kg,A
+212,3.35,kg,A
+213,3.44,kg,A
+214,3.29,kg,A
+215,3.36,kg,A
+216,3.42,kg,A
+217,3.37,kg,A
+217,3.37,kg,A
+218,3.40,kg,A
+219,3.33,kg,A
+220,3.39,kg,A
+221,3.46,kg,A
+222,-999,kg,B
+223,3.45,kg,A
+224,3.31,kg,A
+225,3400,g,B
+226,3.36,kg,A
+227,3.43,kg,A
+228,3.34,kg,A
+229,5.07,kg,A
+230,5.12,kg,A
+231,,kg,A
+232,5.18,kg,A
+233,5.04,kg,A
+234,5.21,kg,A
+234,5.21,kg,A
+235,5.09,kg,A
+236,5.15,kg,A
+237,5.02,kg,A
+238,5.24,kg,A
+239,5.11,kg,A
+</script>
+<script type="text/plain" data-file="base/sensors/tank.txt">ARES-7 산소 저장 탱크 — Sol 240 아침 점검
+저장량: 136 kg
+비상 예비분: 20 kg (평상시 사용 금지)
+참고: 성인 1인의 평균 산소 소비량은 하루(1솔) 약 0.84 kg
+</script>
+<script type="text/plain" data-file="base/comms.txt">ARES-7 통신 상태 (Sol 240)
+지구 교신 창: 매일 14:00–14:40
+현재 편도 신호 지연: 14분
+마지막 수신(Sol 236): 보급선 5솔 지연, 도착 예정 Sol 273
+</script>
+<script type="text/plain" data-file="base/crew.md"># ARES-7 승무원 명단
+
+| 이름 | 역할 | 알레르기·주의 |
+| --- | --- | --- |
+| 대장 (당신) | 기지 총괄 | 없음 |
+| 한결 | 생명유지 엔지니어 | 없음 |
+| 누리 | 온실·생물학 | 땅콩 알레르기 |
+| 서아 | 의무 담당 | 갑각류(새우) 알레르기 |
+</script>
+<script type="text/plain" data-file="base/inventory.csv">item,stock,unit,daily_use
+음용수,620,L,12
+비상 산소통,6,개,0
+식량팩,420,개,12
+의료 키트,2,개,0.25
+공기 필터,3,개,0.5
+배터리 셀,40,개,3
+비료,13.5,kg,1.5
+커피,0.9,kg,0.12
+</script>
+<script type="text/plain" data-file="base/pantry.csv">pack,name,ingredients,count
+P1,김치볶음밥,"쌀;김치;돼지고기",70
+P2,땅콩 소스 누들,"밀;땅콩;간장",50
+P3,새우 카레,"쌀;새우;카레",40
+P4,토마토 파스타,"밀;토마토;올리브유",80
+P5,미역국 밥,"쌀;미역;소고기",60
+P6,두부 덮밥,"쌀;두부;간장",90
+P7,초코 바,"카카오;설탕;우유",30
+</script>
+<script type="text/plain" data-file="base/maintenance.md"># 정비 대기 목록 (Sol 240)
+
+| 작업 | 긴급도 | 예상 시간 | 담당 |
+| --- | --- | --- | --- |
+| 거주동 B 누출 점검·실링 | 🔴 긴급 | 4시간 | 한결 |
+| 에어록 2번 문 패킹 교체 | 🔴 긴급 | 3시간 | 한결 |
+| 태양광 패널 3번 먼지 청소 | 🔴 긴급 | 2시간 | 대장 |
+| 온실 펌프 소음 점검 | 🟡 주의 | 1시간 | 누리 |
+| 의료 키트 재고 정리 | 🟡 주의 | 1시간 | 서아 |
+| 휴게실 조명 교체 | 🟢 여유 | 1시간 | 누구나 |
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('js');
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  var KEY = 'ares7:state';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* 저장소를 못 쓰면 이번 화면에서만 유지 */ }
+  ['solved', 'forced', 'est', 'spent', 'running'].forEach(function (k) { state[k] = state[k] || {}; });
+  state.course = state.course === 'express' ? 'express' : 'full';
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 무시 */ } }
+
+  var missions = $$('section.mission');
+  var powered = missions.filter(function (m) { return m.hasAttribute('data-power'); });
+  var LAUNCH = 'https://github.com/copilot/app/launch?open=';
+  var facilitator = new URLSearchParams(location.search).get('facilitator') === '1';
+  if (facilitator) $('#facilitator').hidden = false;
+
+  /* ---------- 잠금 · 코스 ---------- */
+  function inCourse(m) { return state.course === 'full' || m.hasAttribute('data-express'); }
+  function prevInCourse(m) {
+    for (var i = missions.indexOf(m) - 1; i >= 0; i--) if (inCourse(missions[i])) return missions[i];
+    return null;
+  }
+  function nextInCourse(m) {
+    for (var i = missions.indexOf(m) + 1; i < missions.length; i++) if (inCourse(missions[i])) return missions[i];
+    return null;
+  }
+  function isOpen(m) {
+    if (facilitator || state.openAll || state.forced[m.id] || state.solved[m.id]) return true;
+    if (!inCourse(m)) return false;
+    var p = prevInCourse(m);
+    return !p || !!state.solved[p.id] || !!state.forced[p.id];
+  }
+
+  missions.forEach(function (m) {
+    var row = el('div', 'lockrow');
+    var btn = el('button', null, '그냥 열기');
+    btn.type = 'button';
+    btn.addEventListener('click', function () {
+      state.forced[m.id] = true;
+      save();
+      paint();
+      var h = $('.m-head h2', m);
+      h.setAttribute('tabindex', '-1');
+      h.focus();
+    });
+    row.appendChild(el('span'));
+    row.appendChild(btn);
+    $('.card', m).appendChild(row);
+    var after = $('.after', m);
+    var nx = el('a', 'btn primary next');
+    nx.hidden = true;
+    after.parentNode.insertBefore(nx, after.nextSibling);
+  });
+
+  var dots = $('#dots');
+  missions.concat($('#return')).forEach(function (m, i) {
+    var a = el('a', null, m.id === 'return' ? '★' : String(i));
+    a.href = '#' + m.id;
+    a.setAttribute('aria-label', m.id === 'return' ? '귀환 보고' : '임무 ' + i);
+    dots.appendChild(a);
+  });
+
+  function paint() {
+    missions.forEach(function (m, i) {
+      var done = !!state.solved[m.id];
+      m.classList.toggle('locked', !isOpen(m));
+      m.classList.toggle('done', done);
+      $('.lockrow span', m).textContent = inCourse(m) ? '🔒 앞 임무를 끝내면 열립니다.' : '⚡ 핵심 코스에서는 건너뛰는 임무입니다.';
+      $('.after', m).hidden = !done;
+      var n = nextInCourse(m);
+      var nx = $('.next', m);
+      nx.hidden = !done;
+      nx.href = '#' + (n ? n.id : 'return');
+      nx.textContent = n ? '다음 임무 ' + n.id.slice(1) + ' →' : '귀환 보고 →';
+      var d = dots.children[i];
+      d.classList.toggle('done', done);
+      d.classList.toggle('skipped', !inCourse(m));
+      var r = $('[data-r="' + m.id + '"]');
+      r.classList.toggle('done', done);
+      r.classList.toggle('skipped', !inCourse(m));
+      var lock = $('.lock', m);
+      if (lock && done) {
+        lock.classList.remove('no');
+        lock.classList.add('ok');
+        $('.msg', lock).textContent = '✅ 해독 성공! 새 능력: ' + m.getAttribute('data-power');
+      }
+      var doneBtn = $('[data-done]', m);
+      if (doneBtn) doneBtn.disabled = done;
+    });
+    var earned = 0;
+    powered.forEach(function (m) {
+      var ok = !!state.solved[m.id];
+      if (ok) earned++;
+      $('[data-p="' + m.id + '"]').classList.toggle('earned', ok);
+    });
+    $('#power-count').textContent = earned;
+    $$('.seg [data-course]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-course') === state.course));
+    });
+    var oa = $('#open-all');
+    oa.setAttribute('aria-pressed', String(!!state.openAll));
+    oa.textContent = state.openAll ? '다시 잠그기' : '모두 열기';
+    paintClocks();
+    paintReport();
+  }
+
+  /* ---------- 시간 ---------- */
+  function mmss(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60;
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    return (h ? h + ':' : '') + two(m) + ':' + two(r);
+  }
+  function words(ms) {
+    var s = Math.round(ms / 1000);
+    return s < 60 ? s + '초' : Math.floor(s / 60) + '분 ' + (s % 60) + '초';
+  }
+  function startMission(m) {
+    if (!m || !m.hasAttribute('data-power') || state.solved[m.id] || state.running[m.id]) return;
+    state.running[m.id] = Date.now();
+    state.start = state.start || Date.now();
+    save();
+    paintClocks();
+  }
+  function solve(m) {
+    state.solved[m.id] = true;
+    if (state.running[m.id]) {
+      state.spent[m.id] = Date.now() - state.running[m.id];
+      delete state.running[m.id];
+    }
+    state.start = state.start || Date.now();
+    save();
+    paint();
+  }
+  function paintClocks() {
+    $('#clock').textContent = state.start ? mmss(Date.now() - state.start) : '00:00';
+    powered.forEach(function (m) {
+      var text = '';
+      if (state.spent[m.id]) text = '⏱ 실제 ' + words(state.spent[m.id]);
+      else if (state.running[m.id]) text = '⏱ 측정 중 ' + mmss(Date.now() - state.running[m.id]);
+      $('.sw', m).textContent = text;
+    });
+  }
+
+  powered.forEach(function (m) {
+    var row = el('div', 'clockrow');
+    var label = el('span', null, '직접 했다면?');
+    label.id = m.id + '-est';
+    var chips = el('span', 'chips');
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-labelledby', label.id);
+    [[10, '10분'], [30, '30분'], [60, '1시간'], [120, '2시간+']].forEach(function (o) {
+      var b = el('button', null, o[1]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.est[m.id] === o[0]));
+      b.addEventListener('click', function () {
+        state.est[m.id] = o[0];
+        save();
+        $$('button', chips).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        paintReport();
+      });
+      chips.appendChild(b);
+    });
+    row.appendChild(label);
+    row.appendChild(chips);
+    row.appendChild(el('span', 'sw'));
+    var steps = $('.steps', m);
+    steps.parentNode.insertBefore(row, steps);
+  });
+
+  /* ---------- 교신 코드 ---------- */
+  function norm(s) { return String(s).toUpperCase().replace(/SOL/g, '').replace(/[^0-9A-Z]/g, ''); }
+  function fnv(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16);
+  }
+  $$('form.lock').forEach(function (form) {
+    var tries = 0;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = form.closest('.mission');
+      if (state.solved[m.id]) return;
+      var v = norm($('input', form).value);
+      form.classList.remove('no');
+      if (!v) { $('.msg', form).textContent = '코드를 입력하세요.'; return; }
+      if (fnv(v) === form.getAttribute('data-code')) { solve(m); return; }
+      tries++;
+      void form.offsetWidth;
+      form.classList.add('no');
+      $('.msg', form).textContent = '아직 아니에요. 부관에게 계산 과정을 물어보세요.';
+      if (tries >= 2) $('details', form).open = true;
+    });
+  });
+  $$('[data-done]').forEach(function (b) {
+    b.addEventListener('click', function () { solve(b.closest('.mission')); });
+  });
+
+  /* ---------- 프롬프트: 복사 · 앱에서 열기 ---------- */
+  function copyText(text, btn) {
+    var done = function () {
+      btn.textContent = '복사됨 ✓';
+      setTimeout(function () { btn.textContent = '복사'; }, 1500);
+    };
+    var fallback = function () {
+      var ta = el('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '직접 선택해 복사'; }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  function textOf(fig) { return $('pre', fig).textContent; }
+  function appLink(fig) {
+    var prompt = encodeURIComponent(textOf(fig));
+    if (fig.hasAttribute('data-automation')) {
+      return LAUNCH + encodeURIComponent('ghapp://automations/new?name=' + encodeURIComponent(fig.getAttribute('data-automation')) +
+        '&trigger=daily&time=07%3A00&prompt=' + prompt);
+    }
+    return LAUNCH + encodeURIComponent('ghapp://session/new?mode=' + fig.getAttribute('data-link') + '&prompt=' + prompt);
+  }
+  $$('figure.prompt').forEach(function (fig) {
+    var acts = el('span', 'acts');
+    var cp = el('button', null, '복사');
+    cp.type = 'button';
+    cp.addEventListener('click', function () {
+      copyText(textOf(fig), cp);
+      startMission(fig.closest('.mission'));
+    });
+    acts.appendChild(cp);
+    if (fig.hasAttribute('data-link') || fig.hasAttribute('data-automation')) {
+      var a = el('a', null, '▶ 앱에서 열기');
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      if (fig.id !== 'mine') a.href = appLink(fig);
+      a.addEventListener('click', function () { startMission(fig.closest('.mission')); });
+      acts.appendChild(a);
+    }
+    $('figcaption', fig).appendChild(acts);
+  });
+
+  /* ---------- 코스 · 열기 · 테마 · 초기화 ---------- */
+  $$('[data-course]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.course = b.getAttribute('data-course');
+      var fromHero = !b.closest('.seg');
+      if (fromHero) state.start = state.start || Date.now();
+      save();
+      paint();
+      if (fromHero) $('#m0').scrollIntoView();
+    });
+  });
+  $('#open-all').addEventListener('click', function () { state.openAll = !state.openAll; save(); paint(); });
+  var themeBtn = $('#theme');
+  function paintTheme() {
+    var light = root.getAttribute('data-theme') === 'light';
+    themeBtn.textContent = light ? '🌙' : '☀️';
+    themeBtn.setAttribute('aria-label', light ? '어두운 화면으로 바꾸기' : '밝은 화면으로 바꾸기');
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ares7:theme', next); } catch (e) { /* 무시 */ }
+    paintTheme();
+  });
+  paintTheme();
+  $('#reset').addEventListener('click', function () {
+    if (!window.confirm('진행 상황을 모두 지우고 처음부터 시작할까요?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) { /* 무시 */ }
+    history.replaceState(null, '', location.pathname + location.search);
+    location.reload();
+  });
+
+  /* ---------- 귀환 보고 ---------- */
+  var nameInput = $('#cert-name');
+  nameInput.value = state.name || '';
+  nameInput.addEventListener('input', function () { state.name = nameInput.value; save(); });
+  function paintReport() {
+    var bars = $('#bars');
+    bars.textContent = '';
+    var both = powered.filter(function (m) { return state.est[m.id] && state.spent[m.id]; });
+    if (both.length) {
+      var est = 0, real = 0;
+      both.forEach(function (m) { est += state.est[m.id] * 60000; real += state.spent[m.id]; });
+      var max = Math.max(est, real);
+      [['직접 했다면', est, ''], ['실제', real, 'real']].forEach(function (row) {
+        var d = el('div', row[2]);
+        var track = el('span');
+        var bar = el('i');
+        bar.style.width = (row[1] / max * 100) + '%';
+        track.appendChild(bar);
+        d.appendChild(el('span', null, row[0]));
+        d.appendChild(track);
+        d.appendChild(el('b', null, Math.max(1, Math.round(row[1] / 60000)) + '분'));
+        bars.appendChild(d);
+      });
+      $('#bars-note').textContent = '임무 ' + both.map(function (m) { return m.id.slice(1); }).join('·') + ' 기준. 본인 추정과 측정값의 비교이며 객관적 지표는 아닙니다.';
+    }
+    var badges = $('#cert-badges');
+    badges.textContent = '';
+    var n = 0;
+    powered.forEach(function (m) {
+      var ok = !!state.solved[m.id];
+      if (ok) n++;
+      badges.appendChild(el('span', ok ? 'earned' : null, (ok ? '✓ ' : '') + m.getAttribute('data-power')));
+    });
+    $('#cert-line').textContent = new Date().toLocaleDateString('ko-KR') + ' · 7가지 능력 중 ' + n + '가지 획득';
+  }
+  $('#cert-print').addEventListener('click', function () {
+    document.body.classList.add('print-cert');
+    window.print();
+  });
+  window.addEventListener('afterprint', function () { document.body.classList.remove('print-cert'); });
+
+  /* ---------- 내 일에 태우기 ---------- */
+  var TYPES = {
+    sort: { mode: 'interactive', form: '결론을 먼저 쓰고, 할 일은 담당자·기한이 있는 표로 만들어 reports/ 에 저장해줘.', tip: '자료를 @파일로 지목하면 정확해집니다. 결과는 Changes에서 확인하세요.' },
+    analyze: { mode: 'interactive', form: '이상한 값(중복·빈 값·단위)을 먼저 표로 보여주고, 정리한 데이터로 차트와 한 줄 결론을 줘.', tip: '첫 답을 믿지 말고 "무엇을 뺐는지" 되물으세요.' },
+    make: { mode: 'plan', form: '바로 만들지 말고 계획부터 보여줘. 결과는 파일 하나로, 인터넷 없이 열리게.', tip: 'Plan 모드로 계획을 검토한 뒤 승인하세요.' },
+    multi: { mode: 'plan', form: '서로 독립된 작업 2~3개로 나누는 계획을 보여줘. 각 작업은 다른 파일에 결과를 남기게 해.', tip: '계획을 확인한 뒤 작업마다 새 세션(New worktree)을 열어 동시에 돌리세요.' },
+    routine: { mode: 'interactive', form: '매번 같은 순서와 같은 양식으로, 결과는 reports/ 아래 날짜가 붙은 파일로 남겨줘.', tip: '결과가 마음에 들면 같은 문장을 Automations에 저장해 정해진 시간에 돌리세요.' }
+  };
+  function paintMine() {
+    var type = TYPES[$('input[name=type]:checked').value];
+    var task = $('#task').value.trim() || '(여기에 내 일을 적으세요)';
+    var fig = $('#mine');
+    fig.setAttribute('data-link', type.mode);
+    $('pre', fig).textContent = '[목표] ' + task +
+      '\n[맥락] 이 폴더의 파일을 근거로 해줘.' +
+      '\n[형식] ' + type.form +
+      '\n[가드레일] 원본은 수정하지 말고, 확실하지 않은 것은 "확인 필요"로 표시해줘.';
+    $('.acts a', fig).href = appLink(fig);
+    $('#mine-tip').textContent = '💡 ' + type.tip;
+  }
+  $('#task').addEventListener('input', paintMine);
+  $$('input[name=type]').forEach(function (r) { r.addEventListener('change', paintMine); });
+
+  /* ---------- 미션 팩 ZIP (압축 없이 저장) ---------- */
+  var CRC = [];
+  for (var i = 0; i < 256; i++) {
+    var c = i;
+    for (var j = 0; j < 8; j++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    CRC[i] = c >>> 0;
+  }
+  function crc32(bytes) {
+    var x = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) x = CRC[(x ^ bytes[i]) & 0xff] ^ (x >>> 8);
+    return (x ^ 0xffffffff) >>> 0;
+  }
+  function record(size, fields) {
+    var v = new DataView(new ArrayBuffer(size));
+    fields.forEach(function (f) { if (f[2] === 4) v.setUint32(f[0], f[1], true); else v.setUint16(f[0], f[1], true); });
+    return new Uint8Array(v.buffer);
+  }
+  function makeZip(files) {
+    var enc = new TextEncoder();
+    var d = new Date();
+    var time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1;
+    var date = (d.getFullYear() - 1980) << 9 | (d.getMonth() + 1) << 5 | d.getDate();
+    var body = [], dir = [], offset = 0, dirSize = 0;
+    files.forEach(function (f) {
+      var name = enc.encode(f.path), data = enc.encode(f.text), crc = crc32(data);
+      var local = record(30, [[0, 0x04034b50, 4], [4, 20], [6, 0x0800], [10, time], [12, date], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, name.length]]);
+      var central = record(46, [[0, 0x02014b50, 4], [4, 0x0314], [6, 20], [8, 0x0800], [12, time], [14, date], [16, crc, 4], [20, data.length, 4], [24, data.length, 4], [28, name.length], [38, 0x81a40000, 4], [42, offset, 4]]);
+      body.push(local, name, data);
+      dir.push(central, name);
+      offset += local.length + name.length + data.length;
+      dirSize += central.length + name.length;
+    });
+    var end = record(22, [[0, 0x06054b50, 4], [8, files.length], [10, files.length], [12, dirSize, 4], [16, offset, 4]]);
+    return new Blob(body.concat(dir, [end]), { type: 'application/zip' });
+  }
+  $('#zip').addEventListener('click', function () {
+    var files = $$('script[data-file]').map(function (s) { return { path: s.getAttribute('data-file'), text: s.textContent }; });
+    var a = el('a');
+    a.href = URL.createObjectURL(makeZip(files));
+    a.download = 'ares7-mission.zip';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    state.start = state.start || Date.now();
+    save();
+  });
+
+  paint();
+  paintMine();
+  setInterval(paintClocks, 1000);
+})();
+</script>
+</body>
+</html>

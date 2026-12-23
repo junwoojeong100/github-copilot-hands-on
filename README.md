@@ -10,6 +10,10 @@
 
 바로가기: [준비물](https://junwoojeong100.github.io/github-copilot-hands-on/#prerequisites) · [Lab 0](https://junwoojeong100.github.io/github-copilot-hands-on/#lab-0) · [추천 코스](https://junwoojeong100.github.io/github-copilot-hands-on/#courses) · [트러블슈팅](https://junwoojeong100.github.io/github-copilot-hands-on/#troubleshooting) · [FAQ](https://junwoojeong100.github.io/github-copilot-hands-on/#faq)
 
+## ⚡ 1~2시간 체험판: 화성 기지 ARES-7
+
+[**체험판 열기 (웹)**](https://junwoojeong100.github.io/github-copilot-hands-on/mars/) — 말로 시키고, 확인하고, 승인하며 약 100분(핵심 60분) 만에 앱의 7가지 능력을 익히는 임무형 가이드입니다. 미션 데이터까지 파일 하나([`docs/mars/index.html`](docs/mars/index.html))에 들어 있습니다. 진행자용 정답은 주소 끝에 `?facilitator=1`을 붙이면 보입니다.
+
 ## 한눈에 보기
 
 | 단계 | Lab | 하는 일 | 시간 |
@@ -34,6 +38,7 @@
 | 경로 | 내용 |
 | --- | --- |
 | [`docs/index.html`](docs/index.html) | **가이드 전체** — 파일 하나로 동작 |
+| [`docs/mars/index.html`](docs/mars/index.html) | **체험판(화성 기지 ARES-7)** — 미션 데이터까지 파일 하나에 포함 |
 | [`practice/`](practice) | 연습 데이터(가상)와 개발자 샘플 코드(`practice/dev/`) |
 | [`examples/`](examples) | 막혔을 때 비교하는 정답 설정 파일, 멀티 에이전트 예제(B10) |
 | [`facilitator/`](facilitator) | 진행자 자료 — 사전점검, 정답지, 정답 코드 |
