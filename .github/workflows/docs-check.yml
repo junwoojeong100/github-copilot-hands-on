@@ -3,21 +3,9 @@ name: docs-check
 on:
   push:
     branches: [main]
-    paths:
-      - "README.md"
-      - "docs/**"
-      - "facilitator/**"
-      - "examples/**"
-      - "practice/*"
-      - "scripts/**"
+    paths: ["README.md", "docs/**", "scripts/**"]
   pull_request:
-    paths:
-      - "README.md"
-      - "docs/**"
-      - "facilitator/**"
-      - "examples/**"
-      - "practice/*"
-      - "scripts/**"
+    paths: ["README.md", "docs/**", "scripts/**"]
 
 jobs:
   check:
@@ -27,5 +15,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install github-slugger --no-save
       - run: node scripts/check-docs.mjs
